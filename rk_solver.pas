@@ -5,15 +5,38 @@ program RungeKuttaSolver;
 
 var
   t, y, h: real;  { time, value, step size }
+  i, n: integer;  { loop vars }
 
-{ Placeholder for ODE function, e.g. dy/dt = f(t,y) }
-function f(t, y: real): real;
+{ Example ODE: dy/dt = y (exponential growth) }
+function f_exp(t, y: real): real;
 begin
-  f := 0;  { TODO: Implement }
+  f_exp := y;
+end;
+
+{ Mechanics example: projectile dy/dt = -g - k*y (with drag) }
+function f_projectile(t, y: real): real;
+const
+  g = 9.81; k = 0.1;
+begin
+  f_projectile := -g - k * y;
+end;
+
+{ Runge-Kutta solver procedure }
+procedure solve_rk(f: function(t, y: real): real; t0, y0, h: real; n: integer);
+var
+  i: integer;
+begin
+  t := t0;
+  y := y0;
+  for i := 1 to n do
+  begin
+    rk_step(t, y, h, f);
+    writeln('t = ', t:5:2, ' y = ', y:5:2);
+  end;
 end;
 
 { Runge-Kutta step }
-procedure rk_step(var t, y: real; h: real);
+procedure rk_step(var t, y: real; h: real; f: function(t, y: real): real);
 var
   k1, k2, k3, k4: real;
 begin
@@ -26,6 +49,13 @@ begin
 end;
 
 begin
-  { TODO: Main loop and examples }
   writeln('Runge-Kutta Solver');
+  
+  { Example 1: Exponential }
+  writeln('Exponential growth:');
+  solve_rk(f_exp, 0, 1, 0.1, 10);
+  
+  { Example 2: Projectile velocity }
+  writeln('Projectile with drag:');
+  solve_rk(f_projectile, 0, 50, 0.1, 10);  { initial v=50 m/s }
 end.
