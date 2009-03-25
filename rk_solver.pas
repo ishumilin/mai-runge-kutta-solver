@@ -52,10 +52,16 @@ begin
   writeln('Runge-Kutta Solver');
   
   { Example 1: Exponential }
-  writeln('Exponential growth:');
+  writeln('Exponential growth (analytical y=exp(t)):');
   solve_rk(f_exp, 0, 1, 0.1, 10);
   
+  { Test: Compare last value to exp(1) ≈ 2.718 }
+  if abs(y - exp(1)) < 0.01 then writeln('Test passed') else writeln('Test faild');
+  
   { Example 2: Projectile velocity }
-  writeln('Projectile with drag:');
-  solve_rk(f_projectile, 0, 50, 0.1, 10);  { initial v=50 m/s }
+  writeln('Projectile with drag (initial v=50 m/s):');
+  solve_rk(f_projectile, 0, 50, 0.1, 10);
+  
+  { Simple test: Velocity should decrease }
+  if y < 50 then writeln('Basic test passed') else writeln('Test failed');
 end.
